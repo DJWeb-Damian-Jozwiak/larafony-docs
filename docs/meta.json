@@ -85,7 +85,8 @@
       "order": 8,
       "pages": [
         {"file": "logging.md", "title": "Logging (PSR-3)", "slug": "logging"},
-        {"file": "events.md", "title": "Event System (PSR-14)", "slug": "events"}
+        {"file": "events.md", "title": "Event System (PSR-14)", "slug": "events"},
+        {"file": "instant.md", "title": "Instant Value Object", "slug": "instant"}
       ]
     },
     {
