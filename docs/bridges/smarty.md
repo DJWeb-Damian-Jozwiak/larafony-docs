@@ -49,12 +49,12 @@ You have admin access.
 ## Usage in Controller
 
 ```php
-use Larafony\View\Smarty\SmartyRenderer;
+use Larafony\View\Smarty\Engines\SmartyAdapter;
 
 final class HomeController extends Controller
 {
 #[Route('/', methods: ['GET'])]
-public function index(SmartyRenderer $smarty): ResponseInterface
+public function index(SmartyAdapter $smarty): ResponseInterface
 {
 $html = $smarty->render('welcome.tpl', [
 'name' => 'John',

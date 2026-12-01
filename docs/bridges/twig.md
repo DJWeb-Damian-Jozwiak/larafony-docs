@@ -49,12 +49,12 @@ You have admin access.
 ## Usage in Controller
 
 ```php
-use Larafony\View\Twig\TwigRenderer;
+use Larafony\View\Twig\Engines\TwigAdapter;
 
 final class HomeController extends Controller
 {
 #[Route('/', methods: ['GET'])]
-public function index(TwigRenderer $twig): ResponseInterface
+public function index(TwigAdapter $twig): ResponseInterface
 {
 $html = $twig->render('welcome.twig', [
 'name' => 'John',
