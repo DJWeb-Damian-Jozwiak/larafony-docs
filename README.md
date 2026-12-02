@@ -1,6 +1,6 @@
 # Larafony Documentation
 
-Official documentation for [Larafony Framework](https://larafony.com) - Modern PHP 8.5 framework built for clarity, not complexity.
+Official documentation for [Larafony Framework](https://larafony.com) - Modern PHP 8.6 framework built for clarity, not complexity.
 
 ## Structure
 

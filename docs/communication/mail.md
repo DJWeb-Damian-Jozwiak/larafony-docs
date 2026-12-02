@@ -5,7 +5,7 @@ description: "Native SMTP implementation built from scratch with Laravel-inspire
 
 # Sending Emails
 
-> **Info:** **Zero Dependencies:** Complete RFC 5321 compliant SMTP implementation without external libraries. Symfony Mailer support coming after PHP 8.5 GA.
+> **Info:** **Zero Dependencies:** Complete RFC 5321 compliant SMTP implementation without external libraries. Prefer Symfony Mailer? Use the [Symfony Mailer bridge](/bridges/symfony-mailer).
 
 ## Overview
 
@@ -127,6 +127,24 @@ $mailer = MailerFactory::fromDsn('smtp+tls://user:pass@smtp.example.com:587');
 - **Port 587** - SMTP with TLS/STARTTLS
 
 - **Port 465** - SMTP with SSL (smtps://)
+
+### Encryption Is Enforced (3.0)
+
+Since Larafony 3.0 the DSN scheme decides how the connection is secured:
+
+- `smtps://` - TLS from the first byte
+- `smtp+tls://` (`smtp+starttls://`) - upgrades with `STARTTLS` before `AUTH`
+- `smtp://` - plain text, for local tools such as MailHog only
+
+The server certificate is verified against the DSN host. A server that refuses `STARTTLS` or presents an untrusted
+certificate **aborts the delivery** - there is no fallback to plain text. For a certificate signed by a private CA pass
+PHP `ssl` context options:
+
+```php
+$config = SmtpConfig::fromDsn($dsn, ['cafile' => '/path/ca.pem']);
+```
+
+Credentials in a DSN are percent-decoded, so write a literal `%` as `%25`.
 
 ## Advanced Usage
 
@@ -328,9 +346,7 @@ $mailer->send(new WelcomeEmail('Test User', 'test@example.com'));
 
 ## Future Enhancements
 
-After PHP 8.5 GA release and base implementation completion:
-
-- **Symfony Mailer Integration** - Add `symfony/mailer` as optional transport
+Planned:
 
 - **Additional Transports** - AWS SES, SendGrid, Mailgun drivers
 
@@ -363,9 +379,9 @@ This native SMTP implementation is explained in detail with RFC compliance, PHP 
 **masterphp.eu** 
 ](https://masterphp.eu)
 
-**Zero Dependencies:** Unlike other frameworks that rely on Symfony Mailer or SwiftMailer, Larafony implements SMTP from scratch using only PSR standards and PHP 8.5. This demonstrates complete framework transparency - you can read and understand every line of the mail system without diving into external libraries.
+**Zero Dependencies:** Unlike other frameworks that rely on Symfony Mailer or SwiftMailer, Larafony implements SMTP from scratch using only PSR standards and PHP 8.6. This demonstrates complete framework transparency - you can read and understand every line of the mail system without diving into external libraries.
 
-**Coming Soon:** Symfony Mailer integration will be added as an optional transport after PHP 8.5 GA, giving you the choice between native implementation and battle-tested external solutions.
+**Symfony Mailer:** the `larafony/mail-symfony` bridge is available as an optional transport, giving you the choice between the native implementation and a battle-tested external solution - see [Symfony Mailer bridge](/bridges/symfony-mailer).
 
 [
 View on Packagist

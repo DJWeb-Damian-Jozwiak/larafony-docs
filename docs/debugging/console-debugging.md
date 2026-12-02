@@ -186,7 +186,7 @@ Variables:
 Debug mode: (type 'help' for available commands) > env
 
 Environment Information:
- PHP Version: 8.5.0
+ PHP Version: 8.6.0
  Memory Usage: 4.2 MB / 512 MB
  Execution Time: 0.15s
  Operating System: Linux
@@ -363,6 +363,37 @@ php bin/larafony test:error
 ```
 
 You'll immediately drop into the interactive debug session!
+
+## Non-Interactive Mode (3.0)
+
+The interactive debugger needs a terminal. In CI, cron, pipes or AI coding agents there is none, so since Larafony 3.0
+the handler picks a mode automatically (`Larafony\Framework\Console\Interaction::isInteractive()`):
+
+- **Interactive** - stdin and stdout are terminals: the debugger described above.
+- **Non-interactive** - stdin or stdout is not a terminal, `--no-interaction` is passed to any command, or
+  `LARAFONY_NO_INTERACTION=1` (`true`, `yes`) is set: a one-shot plain-text report on **stderr** (no ANSI colors,
+  no prompts) with the exception class and message, `file:line`, source excerpt, stack trace and the chain of
+  previous exceptions.
+
+```text
+InvalidArgumentException: Row without email
+  at /app/src/Console/Commands/ImportUsers.php:42
+
+    40|         foreach ($rows as $row) {
+    41|             if (! isset($row['email'])) {
+>   42|                 throw new InvalidArgumentException('Row without email', previous: $e);
+    43|             }
+
+Stack trace:
+#0 /app/src/Console/Commands/ImportUsers.php:28 App\Console\Commands\ImportUsers->import()
+#1 {main}
+
+Caused by: LogicException: CSV header missing
+  ...
+```
+
+An uncaught exception always ends the process with **exit code 1** - in both modes - so scripts and CI see a crashed
+command as failed.
 
 ## Best Practices
 

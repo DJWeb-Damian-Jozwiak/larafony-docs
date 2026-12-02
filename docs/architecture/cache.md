@@ -7,7 +7,7 @@ description: "Enterprise-grade PSR-6 caching with multi-backend support, intelli
 
 > **Info:** **Performance First:** Built-in in-memory caching, automatic compression, LRU eviction, and cache warming—designed for high-traffic production environments.
 
-> **Warning:** **PHP 8.5 Extension Notice (Nov. 8, 2025):** As of November 8, 2025, there are no official builds for Redis and Memcached extensions for PHP 8.5. **Recommended:** Use **FileStorage** driver (works out of the box) **Advanced:** Want Redis/Memcached? Run `./build.sh` from your project root after `composer create-project` to compile extensions from source
+> **Warning:** **PHP 8.6 Extension Notice (Dec. 2, 2026):** Packaged builds of the Redis and Memcached extensions for PHP 8.6 may not be available for your system yet (the Ondrej Sury PPA for Ubuntu 24.04 had none on that day). **Recommended:** Use the **FileStorage** driver (works out of the box) until your distribution ships them.
 
 ## Overview
 

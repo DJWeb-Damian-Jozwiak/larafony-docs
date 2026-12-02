@@ -16,7 +16,7 @@ Key features include:
 
 - **SQL Injection Protection** - Automatic parameter binding
 
-- **Type Safety** - PHP 8.5 enums for query types and directions
+- **Type Safety** - enums for query types, and PHP 8.6's native `SortDirection` for ordering
 
 - **Database Agnostic** - Works across MySQL, PostgreSQL, SQLite
 
@@ -171,17 +171,17 @@ $results = $db->table('orders')
 ### ORDER BY
 
 ```php
-use Larafony\Framework\Database\Base\Query\Enums\OrderDirection;
+// SortDirection is built into PHP 8.6 (global namespace) - no import needed
 
 // Order by single column
 $users = $db->table('users')
- ->orderBy('name', OrderDirection::ASC)
+ ->orderBy('name', SortDirection::Ascending)
  ->get();
 
 // Multiple order clauses
 $users = $db->table('users')
- ->orderBy('created_at', OrderDirection::DESC)
- ->orderBy('name', OrderDirection::ASC)
+ ->orderBy('created_at', SortDirection::Descending)
+ ->orderBy('name', SortDirection::Ascending)
  ->get();
 ```
 
@@ -364,7 +364,7 @@ $results = $db->table('users')
  ->leftJoin('orders', 'users.id', '=', 'orders.user_id')
  ->where('users.status', '=', 'active')
  ->whereNotNull('users.email_verified_at')
- ->orderBy('order_count', OrderDirection::DESC)
+ ->orderBy('order_count', SortDirection::Descending)
  ->limit(10)
  ->get();
 ```
@@ -381,7 +381,7 @@ $query->whereLike('products.name', "%{$searchTerm}%")
 ->orWhereLike('products.description', "%{$searchTerm}%");
 }, 'and')
  ->whereBetween('products.price', [10, 100])
- ->orderBy('products.created_at', OrderDirection::DESC)
+ ->orderBy('products.created_at', SortDirection::Descending)
  ->limit(20)
  ->get();
 ```
@@ -400,7 +400,7 @@ $report = $db->table('users')
  ->leftJoin('orders', 'users.id', '=', 'orders.user_id')
  ->where('users.created_at', '>=', '2024-01-01')
  ->whereNotNull('users.email_verified_at')
- ->orderBy('total_spent', OrderDirection::DESC)
+ ->orderBy('total_spent', SortDirection::Descending)
  ->limit(50)
  ->get();
 ```

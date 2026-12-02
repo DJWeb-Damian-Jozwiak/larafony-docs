@@ -5,7 +5,7 @@ description: "Powerful event-driven architecture based on PSR-14, enabling loose
 
 # Event System (PSR-14)
 
-> **Info:** **Chapter 26:** Part of the Larafony Framework - A modern PHP 8.5 framework built from scratch. Full implementation details with tests available at [masterphp.eu](https://masterphp.eu)
+> **Info:** **Chapter 26:** Part of the Larafony Framework - A modern PHP 8.6 framework built from scratch. Full implementation details with tests available at [masterphp.eu](https://masterphp.eu)
 
 ## Overview
 

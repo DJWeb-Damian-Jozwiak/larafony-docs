@@ -7,6 +7,8 @@ description: "Build modern single-page applications using server-side routing wi
 
 > **Info:** **PSR-15 Middleware:** Inertia.js integration uses PSR-15 middleware for shared props and request handling.
 
+> **Info:** **Inertia.js v3:** Larafony 3.0 speaks the Inertia v3 protocol (new `@inertia` Blade directive, prop types, once-props). See the [upgrade guide](/docs/upgrade) for what changed.
+
 ## Overview
 
 Larafony's Inertia.js integration allows you to build SPAs without the complexity of traditional client-side routing:

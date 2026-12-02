@@ -1,7 +1,7 @@
 {
   "title": "Larafony Documentation",
-  "description": "Official documentation for Larafony Framework - Modern PHP 8.5 framework built for clarity",
-  "version": "1.0.0",
+  "description": "Official documentation for Larafony Framework - Modern PHP 8.6 framework built for clarity",
+  "version": "3.0.0",
   "sections": [
     {
       "id": "getting-started",
@@ -11,7 +11,8 @@
       "pages": [
         {"file": "index.md", "title": "Introduction", "slug": "index"},
         {"file": "structure.md", "title": "Project Structure", "slug": "structure"},
-        {"file": "bootstrap.md", "title": "Application Bootstrap", "slug": "bootstrap"}
+        {"file": "bootstrap.md", "title": "Application Bootstrap", "slug": "bootstrap"},
+        {"file": "upgrade.md", "title": "Upgrading to 3.0", "slug": "upgrade"}
       ]
     },
     {

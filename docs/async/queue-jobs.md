@@ -133,7 +133,7 @@ return (string) $jobEntity->id; // Returns UUID
 
 - **ORM Queries** - Uses `JobEntity::query()` with proper type casting
 
-- **OrderDirection Enum** - Type-safe sorting with `OrderDirection::ASC`
+- **SortDirection Enum** - Type-safe sorting with PHP 8.6's native `SortDirection::Ascending`
 
 > **Info:** **Clock vs DateTimeImmutable:** Storing Clock objects enables seamless time mocking in tests with `ClockFactory::freeze()` and proper separation between system time and domain time.
 

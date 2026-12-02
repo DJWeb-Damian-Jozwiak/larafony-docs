@@ -5,7 +5,7 @@ description: "Professional DebugBar for real-time application insights and N+1 q
 
 # DebugBar & Model Eager Loading
 
-> **Info:** **Chapter 27:** Part of the Larafony Framework - A modern PHP 8.5 framework built from scratch. Full implementation details with tests available at [masterphp.eu](https://masterphp.eu)
+> **Info:** **Chapter 27:** Part of the Larafony Framework - A modern PHP 8.6 framework built from scratch. Full implementation details with tests available at [masterphp.eu](https://masterphp.eu)
 
 ## Overview
 

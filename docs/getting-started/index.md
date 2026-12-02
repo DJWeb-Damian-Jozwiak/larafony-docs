@@ -1,6 +1,6 @@
 ---
 title: "Welcome to Larafony Documentation"
-description: "Modern PHP 8.5 framework built for clarity, not complexity."
+description: "Modern PHP 8.6 framework built for clarity, not complexity."
 ---
 
 # Welcome to Larafony Documentation
@@ -9,10 +9,10 @@ description: "Modern PHP 8.5 framework built for clarity, not complexity."
 
 ## What is Larafony?
 
-Larafony is a production-ready PHP 8.5 framework that combines the developer experience of Laravel with the robustness of Symfony,
+Larafony is a production-ready PHP 8.6 framework that combines the developer experience of Laravel with the robustness of Symfony,
 all while staying true to PSR standards. It's designed for developers who want:
 
-- **Modern PHP** - Full PHP 8.5 support with attributes, property hooks, and asymmetric visibility
+- **Modern PHP** - Full PHP 8.6 support with attributes, property hooks, and asymmetric visibility
 
 - **PSR Compliance** - Built on PSR-7, PSR-11, PSR-15, and PSR-3 standards
 
@@ -32,7 +32,7 @@ composer create-project larafony/skeleton my-app
 cd my-app
 
 # Start the development server
-php8.5 -S localhost:8000 -t public
+php8.6 -S localhost:8000 -t public
 ```
 
 Visit `http://localhost:8000` and you're ready to go!

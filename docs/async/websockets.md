@@ -1,11 +1,11 @@
 ---
 title: "WebSockets"
-description: "Real-time bidirectional communication with native PHP 8.5 Fibers engine and optional ReactPHP bridge for production scale"
+description: "Real-time bidirectional communication with native Fibers + Io\\Poll engine (PHP 8.6) and optional ReactPHP bridge for production scale"
 ---
 
 # WebSockets
 
-> **Info:** **Modular Architecture:** Core implementation uses PHP 8.5 Fibers with zero dependencies. For high-scale production, drop in the `larafony/websocket-react` bridge package.
+> **Info:** **Modular Architecture:** Core implementation uses PHP Fibers and PHP 8.6's `Io\Poll` (epoll / kqueue) with zero dependencies. For high-scale production, drop in the `larafony/websocket-react` bridge package.
 
 ## Overview
 
@@ -13,7 +13,7 @@ Larafony's WebSocket system provides complete real-time communication capabiliti
 
 - **RFC 6455 Compliant** - Full WebSocket protocol with proper framing and handshakes
 
-- **Zero Dependencies** - Core uses only PHP 8.5 Fibers and ext-sockets
+- **Zero Dependencies** - Core uses only PHP Fibers, `Io\Poll` and ext-sockets
 
 - **Swappable Engines** - FiberEngine (core) or ReactEngine (bridge)
 
@@ -439,7 +439,7 @@ Symfony does not include a built-in WebSocket solution:
 
 <h5 class="card-title">Zero Dependencies</h5>
 
-Core uses only PHP 8.5 Fibers and ext-sockets. No composer packages for basic functionality.
+Core uses only PHP Fibers, `Io\Poll` and ext-sockets. No composer packages for basic functionality.
 
 <h5 class="card-title">RFC 6455 From Scratch</h5>
 
@@ -476,7 +476,7 @@ $server->run();
 <td>react/event-loop, react/socket
 <tr>
 <td>Concurrency Model</td>
-<td>PHP 8.5 Fibers</td>
+<td>PHP Fibers + Io\Poll</td>
 <td>Event Loop + Callbacks
 <tr>
 <td>Scale</td>

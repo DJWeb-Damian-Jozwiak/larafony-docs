@@ -7,6 +7,8 @@ description: "Official bridge packages to integrate popular PHP libraries with L
 
 > **Info:** **Drop-in Replacements:** Each bridge replaces Larafony's native implementation by swapping the service provider. No code changes required - same interfaces, different engine.
 
+> **Info:** **Version 3.0:** Every bridge is released as `3.0.0`, requires **PHP 8.6** and `larafony/core ^3.0`.
+
 ## Available Bridges
 
 <h5 class="card-title">Guzzle HTTP</h5>
@@ -62,6 +64,12 @@ Use Smarty templating engine as an alternative to Blade.
 Replace native DebugBar with maximebf/debugbar for visual in-browser debugging.
 
 [Learn more →](/bridges/debugbar)
+
+<h5 class="card-title">ReactPHP WebSockets</h5>
+
+Swap the fiber-based WebSocket engine for ReactPHP's event loop (`larafony/websocket-react`).
+
+[Learn more →](/docs/websockets)
 
 ## How Bridges Work
 
